@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Kindle Books (JP, US)</title>
+</head>
+<body>
+    <div id="KindleConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-select,emby-checkbox">
+        <div data-role="content">
+            <div class="content-primary">
+                <form id="KindleConfigForm">
+                    <div class="sectionTitleContainer flex align-items-center">
+                        <h2 class="sectionTitle">Kindle Books (JP, US)</h2>
+                    </div>
+
+                    <div class="selectContainer">
+                        <label class="selectLabel" for="Storefront">Storefront</label>
+                        <select is="emby-select" id="Storefront" name="Storefront" class="emby-select-withcolor emby-select">
+                            <option value="Japan">Japan (amazon.co.jp)</option>
+                            <option value="UnitedStates">United States (amazon.com)</option>
+                        </select>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="EnableLocalEpubExtraction" type="checkbox" is="emby-checkbox" />
+                            <span>Extract embedded EPUB OPF metadata &amp; cover</span>
+                        </label>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="EnableJapaneseNormalization" type="checkbox" is="emby-checkbox" />
+                            <span>Normalize Japanese series, volumes, imprints, and co-authors</span>
+                        </label>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="EnableAmazonAsinCoverCdn" type="checkbox" is="emby-checkbox" />
+                            <span>Fetch high-resolution covers by ASIN from Amazon Image CDN</span>
+                        </label>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="EnableOpenBd" type="checkbox" is="emby-checkbox" />
+                            <span>Enable OpenBD (Japanese ISBN lookup, no key required)</span>
+                        </label>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="EnableGoogleBooks" type="checkbox" is="emby-checkbox" />
+                            <span>Enable Google Books API</span>
+                        </label>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="EnableNdlSearch" type="checkbox" is="emby-checkbox" />
+                            <span>Enable National Diet Library (NDL) OpenSearch</span>
+                        </label>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="GoogleBooksApiKey">Google Books API Key (Optional)</label>
+                        <input id="GoogleBooksApiKey" type="password" is="emby-input" />
+                        <div class="fieldDescription">Optional key to avoid shared-IP rate limits on Google Books.</div>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="RakutenApplicationId">Rakuten Books Application ID (Optional)</label>
+                        <input id="RakutenApplicationId" type="password" is="emby-input" />
+                        <div class="fieldDescription">Optional Rakuten Web Service Application ID for Japanese books and manga.</div>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="RequestIntervalMilliseconds">Minimum Request Interval (ms)</label>
+                        <input id="RequestIntervalMilliseconds" type="number" is="emby-input" min="0" max="10000" />
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="EnableCache" type="checkbox" is="emby-checkbox" />
+                            <span>Cache remote catalog responses</span>
+                        </label>
+                    </div>
+
+                    <div>
+                        <button is="emby-button" type="submit" class="raised button-submit block emby-button">
+                            <span>Save</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script type="text/javascript">
+            var KindleConfig = {
+                pluginUniqueId: '3d6d5866-9b10-42b5-9314-38ee06ed0086'
+            };
+
+            document.querySelector('#KindleConfigPage').addEventListener('pageshow', function () {
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(KindleConfig.pluginUniqueId).then(function (config) {
+                    document.querySelector('#Storefront').value = config.Storefront || 'Japan';
+                    document.querySelector('#EnableLocalEpubExtraction').checked = config.EnableLocalEpubExtraction !== false;
+                    document.querySelector('#EnableJapaneseNormalization').checked = config.EnableJapaneseNormalization !== false;
+                    document.querySelector('#EnableAmazonAsinCoverCdn').checked = config.EnableAmazonAsinCoverCdn !== false;
+                    document.querySelector('#EnableOpenBd').checked = config.EnableOpenBd !== false;
+                    document.querySelector('#EnableGoogleBooks').checked = config.EnableGoogleBooks !== false;
+                    document.querySelector('#EnableNdlSearch').checked = config.EnableNdlSearch !== false;
+                    document.querySelector('#GoogleBooksApiKey').value = config.GoogleBooksApiKey || '';
+                    document.querySelector('#RakutenApplicationId').value = config.RakutenApplicationId || '';
+                    document.querySelector('#RequestIntervalMilliseconds').value = config.RequestIntervalMilliseconds ?? 600;
+                    document.querySelector('#EnableCache').checked = config.EnableCache !== false;
+                    Dashboard.hideLoadingMsg();
+                });
+            });
+
+            document.querySelector('#KindleConfigForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(KindleConfig.pluginUniqueId).then(function (config) {
+                    config.Storefront = document.querySelector('#Storefront').value;
+                    config.EnableLocalEpubExtraction = document.querySelector('#EnableLocalEpubExtraction').checked;
+                    config.EnableJapaneseNormalization = document.querySelector('#EnableJapaneseNormalization').checked;
+                    config.EnableAmazonAsinCoverCdn = document.querySelector('#EnableAmazonAsinCoverCdn').checked;
+                    config.EnableOpenBd = document.querySelector('#EnableOpenBd').checked;
+                    config.EnableGoogleBooks = document.querySelector('#EnableGoogleBooks').checked;
+                    config.EnableNdlSearch = document.querySelector('#EnableNdlSearch').checked;
+                    config.GoogleBooksApiKey = document.querySelector('#GoogleBooksApiKey').value.trim();
+                    config.RakutenApplicationId = document.querySelector('#RakutenApplicationId').value.trim();
+                    config.RequestIntervalMilliseconds = parseInt(document.querySelector('#RequestIntervalMilliseconds').value, 10) || 600;
+                    config.EnableCache = document.querySelector('#EnableCache').checked;
+                    ApiClient.updatePluginConfiguration(KindleConfig.pluginUniqueId, config).then(function (result) {
+                        Dashboard.processPluginConfigurationUpdateResult(result);
+                    });
+                });
+                return false;
+            });
+        </script>
+    </div>
+</body>
+</html>

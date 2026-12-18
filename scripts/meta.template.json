@@ -1,0 +1,15 @@
+{
+  "category": "Metadata",
+  "guid": "3d6d5866-9b10-42b5-9314-38ee06ed0086",
+  "name": "Kindle Books (JP, US)",
+  "overview": "Book metadata, Japanese title/author normalization, and cover art for Kindle-derived libraries.",
+  "description": "Extracts embedded EPUB/OPF metadata and covers, resolves Kindle ASINs and ISBNs via OpenBD, Google Books, NDL, Rakuten Books, and Amazon ASIN cover CDN, and normalizes Japanese series, volume numbers, and co-authors.",
+  "owner": "tkgstrator",
+  "targetAbi": "__TARGET_ABI__",
+  "version": "__VERSION__",
+  "timestamp": "__TIMESTAMP__",
+  "changelog": "__CHANGELOG__",
+  "status": 0,
+  "autoUpdate": true,
+  "imagePath": ""
+}

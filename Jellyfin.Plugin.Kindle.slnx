@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Jellyfin.Plugin.Kindle/Jellyfin.Plugin.Kindle.csproj" />
+  <Project Path="tests/Jellyfin.Plugin.Kindle.Tests/Jellyfin.Plugin.Kindle.Tests.csproj" />
+</Solution>
